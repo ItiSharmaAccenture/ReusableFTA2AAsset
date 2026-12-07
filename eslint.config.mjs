@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third-party worker copied from node_modules by scripts/copy-maplibre-worker.mjs.
     "public/vendor/**",
+    // The Python agent's virtualenv ships bundled third-party JS (ADK web UI, LiteLLM proxy).
+    "agent/.venv/**",
   ]),
 ]);
 

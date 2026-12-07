@@ -1433,7 +1433,10 @@ export async function* runCopilotTurn(
   // on that directly keeps the demo off the model's tool-selection reliability;
   // every other wording still reaches Gemini, which has the same delegation.
   if (detectUpsellIntent(body.message)) {
-    yield* runUpsellIntent(technician, body.message, selected);
+    // Demo mode answers from the scripted "upsell" entry, so a demo needs
+    // neither the agent running nor its model quota. Live mode delegates.
+    if ((await getCopilotMode()) === 'scripted') yield* runScriptedTurn(technician, body.message);
+    else yield* runUpsellIntent(technician, body.message, selected);
     return;
   }
 
